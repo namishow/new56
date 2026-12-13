@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：ワシントン体制・政党内閣の成立</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0284c7 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.56 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>ワシントン体制・政党内閣の成立マスタークイズ</span>
+        </h1>
+        <p class="text-sky-100 text-xs md:text-sm mt-1">パリ講和会議・国際連盟・ワシントン会議の3条約・関東大震災・第2次護憲運動・護憲三派内閣と普通選挙法・治安維持法まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-globe"></i><i class="fa-solid fa-users-line"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">ワシントン体制・政党内閣の成立 全22問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.56の全範囲（パリ講和会議とヴェルサイユ条約・国際連盟・ワシントン会議の四ヵ国／九ヵ国／海軍軍備制限条約・加藤友三郎内閣・第2次山本内閣と関東大震災・虎の門事件・清浦圭吾内閣と第2次護憲運動・加藤高明護憲三派内閣・普通選挙法・治安維持法〔1925／1928改正史料〕・日ソ基本条約）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント56要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-sky-600 hover:from-indigo-700 hover:to-sky-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-sky-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 22</span>
+                    <span id="combo-badge" class="hidden bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">ワシントン体制・政党内閣の成立 (No.56)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">22問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント56要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-sky-100/80 text-xs">
+        高校日本史探究 授業プリントNo.56「ワシントン体制・政党内閣の成立」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> ワシントン体制・政党内閣の成立（プリントNo.56）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">戦後の国際協調体制（ヴェルサイユ体制・ワシントン体制）と憲政の常道への歩みを整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🌍 1. パリ講和会議（1919）と国際連盟（1920）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>パリ講和会議（1919）</b>：日本全権は<b>西園寺公望・牧野伸顕</b>。米大統領ウィルソンの「十四ヵ条の平和原則」を基礎に<b>ヴェルサイユ条約</b>調印。日本は<b>赤道以北の旧ドイツ領南洋諸島の委任統治権</b>と<b>山東省の旧ドイツ権益</b>を継承（民族自決から朝鮮の<b>三・一独立運動</b>、山東返還要求から中国の<b>五・四運動</b>が勃発）。</li>
+                        <li><b>国際連盟（1920）</b>：本部はスイス・ジュネーヴ。常任理事国は<b>英・日・仏・伊</b>の4ヵ国。提唱国の<b>アメリカ・ソ連・ドイツは当初不参加</b>（独1926加盟、ソ1934加盟）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-sky-50 rounded-xl border border-sky-200">
+                    <span class="font-bold text-sky-900 block mb-1">⚓ 2. ワシントン会議（1921〜1922）の3大条約</span>
+                    <ul class="list-disc list-inside space-y-1 text-sky-950">
+                        <li>米大統領ハーディング提唱、日本全権は海相<b>加藤友三郎</b>ら。</li>
+                        <li><b>四ヵ国条約（1921）</b>：米・英・日・仏で太平洋の現状維持を約し、<b>日英同盟を廃棄（1923.8失効）</b>。</li>
+                        <li><b>九ヵ国条約（1922）</b>：中国の領土主権尊重・門戸開放・機会均等を規定し、<b>石井・ランシング協定を廃棄</b>。日中交渉で山東省の旧ドイツ権益を返還。</li>
+                        <li><b>ワシントン海軍軍備制限条約（1922）</b>：米・英・日・仏・伊で主力艦（52.5万t：52.5万t：31.5万t＝<b>5：5：3</b>：1.67：1.67）および航空母艦（13.5万t：13.5万t：8.1万t＝<b>5：5：3</b>：2.22：2.22）の保有制限と10年間の主力艦建造禁止を決定。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🏛️ 3. 関東大震災・第2次護憲運動・護憲三派内閣（1922〜1925）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>非政党内閣の継続</b>：<b>加藤友三郎内閣</b>（海軍軍縮実施・病死）→<b>第2次山本権兵衛内閣</b>の組閣直前に<b>関東大震災（1923.9.1）</b>発生。流言による朝鮮人・中国人虐殺、<b>甘粕事件</b>（大杉栄・伊藤野枝殺害）、<b>亀戸事件</b>、震災恐慌対策（<b>モラトリアム・震災手形</b>）。12月の<b>虎の門事件</b>で総辞職。</li>
+                        <li><b>第2次護憲運動（1924）</b>：貴族院基盤の超然内閣<b>清浦圭吾内閣</b>に対し、立憲政友会（<b>高橋是清</b>）・憲政会（<b>加藤高明</b>）・革新倶楽部（<b>犬養毅</b>）の<b>護憲三派</b>が「<b>普選断行・貴族院改革・行政整理</b>」を掲げて倒閣運動を展開し総選挙で大勝（政友本党は清浦内閣支持・普選反対）。</li>
+                        <li><b>護憲三派内閣（第1次加藤高明内閣）</b>：フェーズ4首相語呂「<b>か・わ・た・は・わ・い</b>」の先頭。1925年に<b>普通選挙法</b>（満25歳以上男子・納税資格撤廃・有権者1,241万人＝全人口比19.8%）、<b>治安維持法</b>（国体変革・私有財産制度否認の結社禁止／1928年緊急勅令で最高刑を死刑へ改悪）、<b>日ソ基本条約</b>（日ソ国交樹立）を実現。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects Synthesizer
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn('Web Audio API init skipped:', e);
+                }
+            }
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(volume, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (e) {
+                    console.warn('Audio playback error:', e);
+                }
+            }
+            playCorrect() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ピンポン♪（明るく爽やかな2音和音）
+                this.playTone(659.25, 'sine', now, 0.16, 0.25);        // E5
+                this.playTone(880.00, 'sine', now + 0.13, 0.35, 0.28); // A5
+                this.playTone(1318.5, 'triangle', now + 0.13, 0.35, 0.12); // E6
+            }
+            playWrong() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ブブー（低音の不協和音）
+                this.playTone(146.83, 'sawtooth', now, 0.22, 0.2);        // D3
+                this.playTone(138.59, 'sawtooth', now + 0.18, 0.32, 0.2); // C#3
+            }
+            playFinish() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ファンファーレ♪
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', now + i * 0.12, 0.35, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (22 Questions - Sheet No.56)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. パリ講和会議とヴェルサイユ条約（1919年） (No.56)",
+                question: "1919年に開催されたパリ講和会議およびヴェルサイユ条約（ヴェルサイユ宮殿「鏡の間」で調印）に関する記述として、誤っているものはどれか？",
+                correctAnswer: "日本は赤道以南の旧ドイツ領南洋諸島を完全領土として併合し、中国から満洲全土の割譲を受けた。",
+                dummyAnswers: [
+                    "日本からは西園寺公望・牧野伸顕らが全権として参加し、戦勝五大国の一員に数えられた。",
+                    "アメリカ大統領ウィルソンが提唱した「十四ヵ条の平和原則」が講和の基礎となり、ドイツの領土削減・軍備制限・巨額賠償金などが定められた。",
+                    "日本は赤道以北の旧ドイツ領南洋諸島の委任統治権と、山東省の旧ドイツ権益の継承を認められた。"
+                ],
+                explanation: "パリ講和会議で日本が得たのは、①赤道「以北」の旧ドイツ領南洋諸島の「委任統治権」と、②山東省の旧ドイツ権益の継承です（1922年のワシントン会議後の日中交渉で山東権益は中国へ返還）。"
+            },
+            {
+                category: "2. 民族自決の原則とアジアの民族運動（1919年） (No.56)",
+                question: "パリ講和会議で提唱された「民族自決の原則」や日本の山東省権益継承への反発を契機として、1919年に朝鮮と中国でそれぞれ起こった大規模な民族運動の組み合わせとして正しいものはどれか？",
+                correctAnswer: "朝鮮：三・一独立運動 ／ 中国：五・四運動",
+                dummyAnswers: [
+                    "朝鮮：甲午農民戦争 ／ 中国：義和団戦争",
+                    "朝鮮：壬午軍乱 ／ 中国：辛亥革命",
+                    "朝鮮：義兵運動 ／ 中国：太平天国の乱"
+                ],
+                explanation: "1919年3月1日に朝鮮で「三・一独立運動」、同年5月4日に中国北京で山東権益返還と二十一ヵ条の要求の無効を訴える「五・四運動」が勃発し、日本政府は北京政府のヴェルサイユ条約調印拒否を招きました！"
+            },
+            {
+                category: "3. 国際連盟の成立と組織（1920年） (No.56)",
+                question: "1920年に発足した「国際連盟」に関する記述として、正しいものはどれか？",
+                correctAnswer: "本部はスイスのジュネーヴに置かれ、常任理事国はイギリス・日本・フランス・イタリアの4ヵ国であり、提唱国のアメリカやソ連・ドイツは発足時に不参加であった。",
+                dummyAnswers: [
+                    "本部はアメリカのニューヨークに置かれ、アメリカ・ソ連・ドイツ・日本・イギリスの5ヵ国が常任理事国となった。",
+                    "国際連盟は全会一致ではなく単純過半数で軍事制裁を即座に発動できる強力な常備軍を保有していた。",
+                    "提唱者であるアメリカ大統領ウィルソン自身が初代事務総長に就任し、アメリカ議会も全会一致で加盟を承認した。"
+                ],
+                explanation: "国際連盟（本部：スイス・ジュネーヴ、機関：総会・理事会・連盟事務局）は英・日・仏・伊が常任理事国となり、提唱国アメリカ（上院の批准拒否）・ソ連・敗戦国ドイツは発足時不参加でした（ドイツは1926年、ソ連は1934年に加盟）。"
+            },
+            {
+                category: "4. ワシントン会議の開催（1921〜1922年） (No.56)",
+                question: "1921〜1922年にかけて、東アジア・太平洋地域の国際秩序と海軍軍縮を話し合うためにワシントン会議を提唱したアメリカ大統領と、日本の首席全権を務めた海軍大臣の組み合わせとして正しいものはどれか？",
+                correctAnswer: "アメリカ大統領：ハーディング ／ 日本全権：加藤友三郎",
+                dummyAnswers: [
+                    "アメリカ大統領：ウィルソン ／ 日本全権：西園寺公望",
+                    "アメリカ大統領：セオドア＝ローズヴェルト ／ 日本全権：小村寿太郎",
+                    "アメリカ大統領：フーヴァー ／ 日本全権：若槻礼次郎"
+                ],
+                explanation: "米大統領ハーディングの提唱で開かれたワシントン会議（1921〜22）では、高橋是清内閣のもとで海相・加藤友三郎や駐米大使・幣原喜重郎らが全権として参加しました！"
+            },
+            {
+                category: "5. 四ヵ国条約（1921年）と日英同盟の廃棄 (No.56)",
+                question: "ワシントン会議で1921年に締結され、太平洋方面における島嶼領地の現状維持と紛争の平和的解決を定めるとともに、1902年以来続いてきた「日英同盟」の廃棄（1923年8月失効）を決定した条約は何か？",
+                correctAnswer: "四ヵ国条約（アメリカ・イギリス・日本・フランス）",
+                dummyAnswers: [
+                    "九ヵ国条約（アメリカ・イギリス・日本・フランス・イタリア・ベルギー・ポルトガル・オランダ・中国）",
+                    "ワシントン海軍軍備制限条約（アメリカ・イギリス・日本・フランス・イタリア）",
+                    "日ソ基本条約（日本・ソ連）"
+                ],
+                explanation: "英・米・日・仏の「四ヵ国条約（1921）」の締結・批准に伴い、日本の中国進出を警戒するアメリカなどの意向によって約20年間続いた「日英同盟」は廃棄（1923年8月失効）されました！"
+            },
+            {
+                category: "6. 九ヵ国条約（1922年）と中国の主権尊重 (No.56)",
+                question: "ワシントン会議で1922年に締結された「九ヵ国条約」の内容と、それに伴う日本の外交上の変化に関する記述として、誤っているものはどれか？",
+                correctAnswer: "中国の門戸閉鎖と日本の満洲・山東省における独占的排他権益を国際的に永久保証した。",
+                dummyAnswers: [
+                    "アメリカ・イギリス・日本・フランス・イタリア・ベルギー・ポルトガル・オランダ・中国の9ヵ国が調印した。",
+                    "中国の領土主権の尊重、門戸開放、機会均等の原則を明文化した。",
+                    "1917年に結ばれた石井・ランシング協定は廃棄され、日中交渉により山東省の旧ドイツ権益も中国へ返還（放棄）された。"
+                ],
+                explanation: "「九ヵ国条約（1922）」は中国の主権尊重・門戸開放・機会均等を定めたため、中国の特殊利益を認めていた「石井・ランシング協定」は廃棄され、山東半島の旧ドイツ権益も中国へ返還されました！"
+            },
+            {
+                category: "7. ワシントン海軍軍備制限条約（1922年）の保有比率 (No.56)",
+                question: "1922年の「ワシントン海軍軍備制限条約」（米・英・日・仏・伊）で定められた、主力艦および航空母艦の保有トン数比率（米：英：日）の組み合わせとして正しいものはどれか？",
+                correctAnswer: "主力艦 5：5：3（米52.5万t・英52.5万t・日31.5万t） ／ 航空母艦 5：5：3（米13.5万t・英13.5万t・日8.1万t）",
+                dummyAnswers: [
+                    "主力艦 10：10：7 ／ 航空母艦 10：10：8",
+                    "主力艦 5：3：5 ／ 航空母艦 3：3：5",
+                    "主力艦 1：1：1 ／ 航空母艦 2：2：1"
+                ],
+                explanation: "プリントNo.56の表の通り、ワシントン海軍軍備制限条約では10年間の主力艦建造禁止とともに、主力艦は米52.5万t：英52.5万t：日31.5万t：仏17.5万t：伊17.5万t（5：5：3：1.67：1.67）、航空母艦は米13.5万t：英13.5万t：日8.1万t：仏6万t：伊6万t（5：5：3：2.22：2.22）と定められました！"
+            },
+            {
+                category: "8. 非政党内閣の継続：加藤友三郎内閣（1922〜1923年） (No.56)",
+                question: "高橋是清内閣が閣内不一致で総辞職したあと、1922年6月に組閣してワシントン条約にもとづく海軍軍縮（山梨軍縮・加藤軍縮）を実施したものの、在任中に病死した海軍大将出身の首相は誰か？",
+                correctAnswer: "加藤友三郎（かとうともさぶろう）",
+                dummyAnswers: [
+                    "加藤高明（かとうたかあき）",
+                    "清浦圭吾（きようらけいご）",
+                    "山本権兵衛（やまもとごんのひょうえ）"
+                ],
+                explanation: "ワシントン会議の首席全権を務めた海軍大将・加藤友三郎は立憲政友会の支持を得て組閣し、軍縮を断行しましたが1923年8月に病死しました（以後、第2次山本・清浦と3代続けて非政党内閣が続きます）。"
+            },
+            {
+                category: "9. 関東大震災（1923年9月1日）と震災恐慌対策 (No.56)",
+                question: "第2次山本権兵衛内閣の組閣直前（1923年9月1日）に発生した「関東大震災」の被害状況および政府の対応に関する記述として、誤っているものはどれか？",
+                correctAnswer: "政府は金本位制への即時復帰と徹底的な緊縮デフレ政策を行い、震災手形の割引や支払猶予令は一切禁止した。",
+                dummyAnswers: [
+                    "東京・神奈川を中心に甚大な被害（死者・行方不明者約7万人超、合計被害約9万9千人、全焼約31万戸）が発生し、戒厳令が施行された。",
+                    "混乱の中で「朝鮮人が暴動を起こす」などの流言が広まり、自警団や軍隊・警察によって多くの朝鮮人や中国人が虐殺された。",
+                    "震災恐慌を防ぐため、1か月間の支払猶予令（モラトリアム）や日本銀行による震災手形の再割引などの緊急経済対策がとられた。"
+                ],
+                explanation: "関東大震災の経済的打撃（震災恐慌）を食い止めるため、第2次山本内閣は緊急勅令で1か月間の「モラトリアム（支払猶予令）」を発令し、日銀に「震災手形」を割引させる救済措置をとりました（これが後の1927年金融恐慌の一因にもなります）。"
+            },
+            {
+                category: "10. 関東大震災下の弾圧事件と虎の門事件（1923年） (No.56)",
+                question: "関東大震災の混乱に乗じて起こった人権侵害事件や、第2次山本権兵衛内閣が総辞職する直接の原因となった事件に関する組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "大逆事件：幸徳秋水らが天皇暗殺計画容疑で処刑され、第2次山本内閣が総辞職した。",
+                dummyAnswers: [
+                    "甘粕事件（あまかすじけん）：憲兵大尉の甘粕正彦らが無政府主義者の大杉栄・伊藤野枝らを虐殺した。",
+                    "亀戸事件（かめいどじけん）：社会主義者や労働運動家の平沢計七・川合義虎らが軍隊（習志野騎兵連隊）によって殺害された。",
+                    "虎の門事件（1923年12月）：難波大助が摂政宮裕仁親王（のちの昭和天皇）を狙撃した事件で、第2次山本内閣は責任をとって総辞職した。"
+                ],
+                explanation: "大逆事件は1910年（第2次桂太郎内閣期）の出来事です！1923年の関東大震災下では「甘粕事件」と「亀戸事件」が起こり、同年12月の「虎の門事件」で第2次山本内閣は総辞職しました。"
+            },
+            {
+                category: "11. 清浦圭吾内閣の成立（1924年1月） (No.56)",
+                question: "虎の門事件による第2次山本内閣総辞職のあと、1924年1月に枢密院議長から首相に就任し、貴族院議員を中心に閣僚を組織した超然内閣は誰の内閣か？",
+                correctAnswer: "清浦圭吾（きようらけいご）内閣",
+                dummyAnswers: [
+                    "寺内正毅（てらうちまさたけ）内閣",
+                    "田中義一（たなかぎいち）内閣",
+                    "若槻礼次郎（わかつきれいじろう）内閣"
+                ],
+                explanation: "「清浦圭吾内閣」は貴族院の研究会などを基盤に組閣された特権的超然内閣であったため、政党政治の復活を求める激しい第2次護憲運動を招きました！"
+            },
+            {
+                category: "12. 第2次護憲運動と「護憲三派」の組み合わせ（1924年） (No.56)",
+                question: "清浦圭吾内閣の打倒を目指して1924年に展開された「第2次護憲運動」における、護憲三派の政党名と党首の組み合わせとして正しいものはどれか？",
+                correctAnswer: "立憲政友会（高橋是清）・憲政会（加藤高明）・革新倶楽部（犬養毅）",
+                dummyAnswers: [
+                    "立憲政友会（原敬）・立憲国民党（尾崎行雄）・政友本党（床次竹二郎）",
+                    "自由党（板垣退助）・立憲改進党（大隈重信）・立憲帝政党（福地源一郎）",
+                    "立憲政友会（田中義一）・立憲民政党（浜口雄幸）・社会民衆党（安部磯雄）"
+                ],
+                explanation: "護憲三派は「立憲政友会（高橋是清）・憲政会（加藤高明）・革新倶楽部（犬養毅）」の3党です！なお、政友会から分裂した床次竹二郎らの「政友本党」は清浦内閣を支持し普通選挙に反対しました。"
+            },
+            {
+                category: "13. 第2次護憲運動のスローガンと結果（1924年） (No.56)",
+                question: "第2次護憲運動で護憲三派が掲げた3つの基本スローガンと、1924年5月の第15回総選挙の結果に関する記述として正しいものはどれか？",
+                correctAnswer: "「普選断行・貴族院改革・行政整理」を掲げて総選挙で護憲三派が圧勝し、清浦内閣は総辞職して第1次加藤高明内閣（護憲三派内閣）が成立した。",
+                dummyAnswers: [
+                    "「尊王攘夷・公武合体・大政奉還」を掲げたが、総選挙で政友本党が単独過半数を獲得して清浦内閣が存続した。",
+                    "「政費節減・民力休養・超然主義」を掲げて総選挙に勝利し、貴族院の廃止を実現した。",
+                    "「富国強兵・殖産興業・征韓論」を掲げて総選挙に勝利し、軍部大臣現役武官制を復活させた。"
+                ],
+                explanation: "護憲三派は「普選断行・貴族院改革・行政整理」を掲げて総選挙で大勝し、憲政会総裁の加藤高明を首相とする護憲三派内閣（第1次加藤高明内閣）が誕生しました。以後1932年の五・一五事件まで約8年間、衆議院の多数党が内閣を組織する「憲政の常道」が続きます！"
+            },
+            {
+                category: "14. フェーズ4の歴代首相の覚え方（1924〜1932年） (No.56)",
+                question: "プリントNo.56にある、護憲三派内閣（第1次加藤高明内閣）から五・一五事件（犬養毅内閣）までの「憲政の常道」期の歴代首相6人の頭文字の覚え方「か・わ・た・は・わ・い」に当てはまる人物の正しい並び順はどれか？",
+                correctAnswer: "加藤高明 → 若槻礼次郎 → 田中義一 → 浜口雄幸 → 若槻礼次郎 → 犬養毅",
+                dummyAnswers: [
+                    "桂太郎 → 西園寺公望 → 桂太郎 → 西園寺公望 → 桂太郎 → 山本権兵衛",
+                    "加藤友三郎 → 山本権兵衛 → 清浦圭吾 → 加藤高明 → 若槻礼次郎 → 田中義一",
+                    "伊藤博文 → 黒田清隆 → 山県有朋 → 松方正義 → 伊藤博文 → 大隈重信"
+                ],
+                explanation: "「か（加藤高明）・わ（第1次若槻礼次郎）・た（田中義一）・は（浜口雄幸）・わ（第2次若槻礼次郎）・い（犬養毅）」の6代が、大正末〜昭和初期の政党内閣（「憲政の常道」）の流れです！"
+            },
+            {
+                category: "15. 普通選挙法の成立（1925年） (No.56)",
+                question: "第1次加藤高明内閣のもとで1925年に成立した「普通選挙法（衆議院議員選挙法改正）」の内容として、正しいものはどれか？",
+                correctAnswer: "納税資格（直接国税3円以上）を撤廃し、満25歳以上のすべての男子に選挙権を与えた（被選挙権は満30歳以上の男子）。",
+                dummyAnswers: [
+                    "満20歳以上のすべての男女に選挙権と被選挙権を認める完全男女普通選挙を実現した。",
+                    "納税資格を直接国税1円以上に引き下げ、満25歳以上の男子に選挙権を与えた。",
+                    "華族および多額納税者のみに選挙権を限定し、有権者数を全人口の1.1%に縮小した。"
+                ],
+                explanation: "1925年の普通選挙法により納税資格が撤廃され、「満25歳以上の男子」に選挙権が拡大しました（ただし、女性参政権や植民地住民への参政権、貧困により公私の救助を受ける者の欠格条項などは残りました）。"
+            },
+            {
+                category: "16. 衆議院議員選挙法の変遷（プリントNo.56統計表） (No.56)",
+                question: "プリントNo.56の「選挙人資格と有権者数の変遷表」に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1925年公布（1928年実施）の普通選挙法では、有権者総数は約45万人となり、全人口比は1.1%であった。",
+                dummyAnswers: [
+                    "1889年公布（黒田内閣・1890年実施）では直接国税15円以上・満25歳以上男子で、有権者数は45万人（全人口比1.1%）であった。",
+                    "1900年公布（山県内閣）で10円以上（98万人・2.2%）、1919年公布（原内閣）で3円以上（307万人・5.5%）へと段階的に拡大した。",
+                    "1925年公布（加藤高明内閣・1928年実施）の普通選挙法で制限が撤廃され、有権者数は約4倍の1,241万人（全人口比19.8%）に急増した。"
+                ],
+                explanation: "1925年普通選挙法（1928年第16回総選挙で初実施）により、有権者数は原内閣期の307万人から一気に1,241万人（全人口比19.8%）へと約4倍に増加しました！なお、男女20歳以上となったのは1945年（幣原内閣・3,688万人・48.7%）、男女18歳以上となったのは2015年（安倍内閣・1億609万人・83.7%）です。"
+            },
+            {
+                category: "17. 治安維持法の制定（1925年） (No.56)",
+                question: "第1次加藤高明内閣のもとで1925年に普通選挙法と抱き合わせのように制定された「治安維持法」の目的（取り締まりの対象）として正しいものはどれか？",
+                correctAnswer: "「国体ヲ変革シ又ハ私有財産制度ヲ否認スルコト」を目的とする結社の組織・加入など（無政府主義者・共産主義者の活動）を取り締まること",
+                dummyAnswers: [
+                    "皇居や行在所から3里以内の地域に居住する自由民権派の政治家を退去させること",
+                    "すべての労働組合の結成とストライキを全面禁止し、小作争議を死刑に処すること",
+                    "外国船が日本の沿岸に近づいた際に無二念に砲撃して打ち払うこと"
+                ],
+                explanation: "普通選挙法による民衆の政治参加や日ソ基本条約による共産主義思想の流入を警戒した政府は、1925年に「国体の変革」と「私有財産制度の否認」を目的とする結社を禁じる「治安維持法」を制定しました！"
+            },
+            {
+                category: "18. 治安維持法（1925年制定）と改正治安維持法（1928年）の史料比較 (No.56)",
+                question: "プリントNo.56に掲載されている1925年制定の『治安維持法』と1928年改正（緊急勅令）の『改正治安維持法』の史料を比較した説明として、正しいものはどれか？",
+                correctAnswer: "1925年法では最高刑が「十年以下ノ懲役又ハ禁錮」であったが、1928年改正では「国体ヲ変革スルコトヲ目的トシテ結社ヲ組織シタル者」などの最高刑に「死刑又ハ無期」が追加され、さらに「結社ノ目的遂行ノ為ニスル行為ヲ為シタル者」も処罰対象に加えられた。",
+                dummyAnswers: [
+                    "1925年法では死刑が定められていたが、1928年改正によって最高刑は罰金10円以下に緩和された。",
+                    "1928年改正によって「私有財産制度ヲ否認スル」結社のみが死刑となり、「国体変革」に関する規定は削除された。",
+                    "1925年法も1928年改正も、いずれも貴族院の議決のみで衆議院の審議を一切経ずに廃止された。"
+                ],
+                explanation: "プリントNo.56の2つの史料の決定的な違いです！1928年の田中義一内閣による緊急勅令改正では、①「国体変革」結社の組織者・指導者に「死刑又ハ無期」を追加、②「結社ノ目的遂行ノ為ニスル行為（目的遂行罪）」も処罰対象に拡大されました！"
+            },
+            {
+                category: "19. 日ソ基本条約の締結（1925年） (No.56)",
+                question: "第1次加藤高明内閣（幣原喜重郎外相）のもとで1925年1月に締結され、ソヴィエト社会主義共和国連邦（ソ連）との国交を樹立するとともに、北樺太からの日本軍撤兵や北樺太の石油・石炭利権の獲得などを定めた条約は何か？",
+                correctAnswer: "日ソ基本条約（にっそきほんじょうやく）",
+                dummyAnswers: [
+                    "日ソ中立条約（にっそちゅうりつじょうやく）",
+                    "日露和親条約（にちろわしんじょうやく）",
+                    "樺太・千島交換条約（からふとちしまこうかんじょうやく）"
+                ],
+                explanation: "1922年のシベリア撤兵後も北樺太（尼港事件の保障占領）に駐留していた日本軍の撤兵とソ連承認をめぐる交渉が実り、1925年に「日ソ基本条約」が締結されて日ソ国交が樹立しました！"
+            },
+            {
+                category: "20. ワシントン体制の総合理解 (No.56)",
+                question: "第一次世界大戦後の東アジア・太平洋地域における国際協調体制（「ワシントン体制」）の特徴に関する記述として、誤っているものはどれか？",
+                correctAnswer: "ワシントン体制のもとで日英同盟はさらに50年間延長され、日本は中国への武力単独進出の権利を国際的に承認された。",
+                dummyAnswers: [
+                    "ワシントン会議で結ばれた四ヵ国条約・九ヵ国条約・ワシントン海軍軍備制限条約を柱とする国際秩序を指す。",
+                    "アメリカ・イギリスを中心とする英米協調路線のもとで海軍軍縮と中国の主権尊重・門戸開放が図られた。",
+                    "日本国内では加藤友三郎内閣や加藤高明内閣の幣原喜重郎外相らによって、この体制に沿った国際協調外交が推進された。"
+                ],
+                explanation: "ワシントン体制では四ヵ国条約により「日英同盟が廃棄」され、九ヵ国条約により中国の主権尊重・門戸開放が定められて日本の中国における特殊権益（石井・ランシング協定や山東権益）は整理・縮小されました！"
+            },
+            {
+                category: "21. 護憲三派内閣の政策整理（1924〜1925年） (No.56)",
+                question: "第1次加藤高明内閣（護憲三派内閣）が実現した重要政策の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "普通選挙法の成立・治安維持法の制定・日ソ基本条約の締結・宇垣軍縮（陸軍4個師団削減）",
+                dummyAnswers: [
+                    "治安警察法の制定・軍部大臣現役武官制の確立・文官任用令の改正",
+                    "大日本帝国憲法の発布・教育勅語の渙発・第1回帝国議会の召集",
+                    "鉄道国有法の制定・韓国併合条約の調印・大逆事件の処刑"
+                ],
+                explanation: "第1次加藤高明内閣は1925年に「普通選挙法」「治安維持法」「日ソ基本条約」を実現し、さらに陸相・宇垣一成による陸軍4個師団削減（宇垣軍縮）と貴族院の限定的な改革も実施しました！"
+            },
+            {
+                category: "22. プリントNo.56 総合年代順まとめ (No.56)",
+                question: "プリントNo.56「ワシントン体制・政党内閣の成立」の主要な出来事を古い順（年代順）に正しく並べ替えたものはどれか？\nア：パリ講和会議開催・ヴェルサイユ条約調印（三・一独立運動、五・四運動）\nイ：ワシントン会議の四ヵ国条約調印（翌年に九ヵ国条約・海軍軍備制限条約調印）\nウ：関東大震災の発生と虎の門事件（第2次山本権兵衛内閣総辞職）\nエ：護憲三派内閣（第1次加藤高明内閣）による普通選挙法・治安維持法・日ソ基本条約の成立",
+                correctAnswer: "ア（1919） → イ（1921〜1922） → ウ（1923） → エ（1925）",
+                dummyAnswers: [
+                    "イ（1921〜1922） → ア（1919） → ウ（1923） → エ（1925）",
+                    "ア（1919） → ウ（1923） → イ（1921〜1922） → エ（1925）",
+                    "ウ（1923） → ア（1919） → エ（1925） → イ（1921〜1922）"
+                ],
+                explanation: "全22問お疲れさまでした！1919年パリ講和会議・ヴェルサイユ条約 → 1920年国際連盟発足 → 1921〜22年ワシントン会議（四ヵ国・九ヵ国・海軍軍備制限条約） → 1923年関東大震災・虎の門事件 → 1924年第2次護憲運動・護憲三派内閣成立 → 1925年普通選挙法・治安維持法・日ソ基本条約という流れを完璧にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 group-hover:bg-indigo-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：ワシントン体制・政党内閣 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！パリ講和会議・国際連盟からワシントン会議の3条約、関東大震災・第2次護憲運動・普通選挙法と治安維持法（1928改正含む）まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！ワシントン海軍軍備制限条約の比率（5：5：3）や護憲三派の組み合わせ、普通選挙法と治安維持法もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント56要点まとめ」ボタンから、四ヵ国・九ヵ国条約や治安維持法の1925年法と1928年改正の違いを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント56要点まとめ」を開いて、ヴェルサイユ条約・ワシントン会議・関東大震災・第2次護憲運動の流れを順番にチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
